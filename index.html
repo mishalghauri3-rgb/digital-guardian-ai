@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Guardian AI — Digital Safety &amp; Cybersecurity Dashboard</title>
+  <meta name="description" content="AI-Assisted Digital Safety, Scam Awareness & Cybersecurity educational prototype dashboard featuring anonymized survey data, a message checker, chatbot, learning center, and printable reports." />
+  <meta name="theme-color" content="#0a182d" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Digital Guardian AI — Digital Safety & Cybersecurity Dashboard" />
+  <meta property="og:description" content="Interactive student project for scam awareness, message checking, cybersecurity learning, and safety reporting. Anonymized educational demo." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Digital Guardian AI — Digital Safety Dashboard" />
+  <meta name="twitter:description" content="An educational cybersecurity & scam awareness platform with anonymized survey data." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%230ea5e9' stroke='%23ffffff' stroke-width='1.6'%3E%3Cpath d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/%3E%3Cpath d='m9 12 2 2 4-4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+  <div id="loading-overlay" class="loading-overlay" role="status" aria-live="polite">
+    <div class="loader-card">
+      <div class="loader-shield" id="loader-icon"></div>
+      <h2>DIGITAL GUARDIAN AI</h2>
+      <p>Preparing your digital safety dashboard…</p>
+      <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+    </div>
+  </div>
+  <div class="app-shell">
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+    <aside id="sidebar" class="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-brand">
+        <div class="brand-logo" id="brand-shield-icon"></div>
+        <div class="brand-text">
+          <span class="brand-title">DIGITAL GUARDIAN</span>
+          <span class="brand-subtitle">AI Safety Platform</span>
+        </div>
+        <button id="sidebar-close-btn" class="icon-btn sidebar-close-btn" aria-label="Close navigation"></button>
+      </div>
+      <div class="sidebar-status-pill">
+        <span class="status-dot"></span>
+        <span>Survey Dataset: <strong id="sidebar-record-count">22</strong> Entries</span>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-group-label">Explore &amp; Learn</div>
+        <button class="nav-item active" data-view="dashboard" aria-label="Safety Overview dashboard">
+          <span class="nav-icon" data-icon="layoutDashboard"></span>
+          <span class="nav-label">Safety Overview</span>
+        </button>
+        <button class="nav-item" data-view="analyzer" aria-label="Suspicious Message Checker">
+          <span class="nav-icon" data-icon="scanSearch"></span>
+          <span class="nav-label">Message Checker</span>
+          <span class="nav-badge">Try It</span>
+        </button>
+        <button class="nav-item" data-view="chatbot" aria-label="Safety Assistant Chatbot">
+          <span class="nav-icon" data-icon="bot"></span>
+          <span class="nav-label">Safety Assistant</span>
+        </button>
+        <button class="nav-item" data-view="learning" aria-label="Learning Center lessons and quiz">
+          <span class="nav-icon" data-icon="graduationCap"></span>
+          <span class="nav-label">Learning Center</span>
+        </button>
+        <div class="nav-group-label">Records &amp; Reports</div>
+        <button class="nav-item" data-view="data" aria-label="Threat Records table">
+          <span class="nav-icon" data-icon="database"></span>
+          <span class="nav-label">Threat Records</span>
+          <span class="nav-badge nav-badge-muted" id="nav-data-count">22</span>
+        </button>
+        <button class="nav-item" data-view="reports" aria-label="Safety Reports">
+          <span class="nav-icon" data-icon="fileText"></span>
+          <span class="nav-label">Safety Reports</span>
+        </button>
+        <div class="nav-group-label">About &amp; Quality</div>
+        <button class="nav-item" data-view="overview" aria-label="Project Guide and Data Quality">
+          <span class="nav-icon" data-icon="shieldCheck"></span>
+          <span class="nav-label">Data Quality &amp; Guide</span>
+        </button>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="privacy-box">
+          <div class="privacy-box-top">
+            <span class="privacy-label"><span data-icon="eyeOff" class="inline-icon"></span>Privacy Mode</span>
+            <label class="switch" aria-label="Toggle Privacy Mode to hide names and student IDs" title="Hide respondent names and student IDs">
+              <input type="checkbox" id="privacy-toggle" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+          <p>On by default. Names &amp; IDs are anonymized in this demo.</p>
+        </div>
+        <div class="sidebar-meta">
+          <span>Digital Guardian AI • Student Project</span>
+          <span>Safe • Educational • Private</span>
+        </div>
+      </div>
+    </aside>
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="menu-toggle-btn" class="icon-btn menu-toggle-btn" aria-label="Open navigation"></button>
+          <div>
+            <h1 id="page-title" class="page-title">Safety Overview</h1>
+            <p id="page-subtitle" class="page-subtitle">A clear summary of submitted messages, common warning signs, and online safety insights</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div id="topbar-risk-chip" class="source-chip" title="Current dataset count">
+            <span data-icon="fileSpreadsheet" class="inline-icon"></span>
+            <span><span id="topbar-source-label">Survey Data</span> (<strong id="topbar-count">22</strong>)</span>
+          </div>
+          <button id="quick-analyze-btn" class="btn btn-primary btn-sm" aria-label="Check a suspicious message">
+            <span data-icon="scanSearch" class="inline-icon"></span>
+            <span>Check a Message</span>
+          </button>
+        </div>
+      </header>
+      <main id="main-content" class="main-content">
+        <section id="view-dashboard" class="view active" aria-labelledby="page-title">
+          <div class="connection-bar" id="connection-bar" role="status" aria-live="polite">
+            <div class="connection-left">
+              <span class="conn-pill snapshot" id="conn-status-pill"><span class="conn-dot"></span><span id="conn-status-text">Local Snapshot</span></span>
+              <span class="conn-meta" id="conn-status-detail">Connect Google Sheets to load live updates</span>
+              <span class="conn-meta">• Last updated: <strong id="conn-last-updated">—</strong></span>
+            </div>
+            <button id="refresh-data-btn" class="btn btn-outline btn-sm" aria-label="Refresh dashboard data">
+              <span class="inline-icon" id="refresh-btn-icon" data-icon="rotateCcw"></span>
+              <span>Refresh Data</span>
+            </button>
+          </div>
+          <div id="connection-error-banner" class="notice-banner notice-danger hidden" role="alert">
+            <div class="notice-icon" data-icon="alertTriangle"></div>
+            <div class="notice-content" id="connection-error-text">Unable to reach Google Sheets right now. Showing your last saved anonymized snapshot.</div>
+          </div>
+          <div class="card welcome-banner">
+            <div class="welcome-banner-text">
+              <span class="pill pill-blue">Digital Safety Awareness Project</span>
+              <h2>Welcome to Digital Guardian AI</h2>
+              <p>Explore what kinds of suspicious messages people encounter, spot common scam clues, and learn simple habits to stay safe online. All statistics reflect your <strong><span class="total-n">22</span> survey submissions</strong> from <span id="banner-source-name">the project dataset</span> — anonymized for privacy.</p>
+            </div>
+            <div class="welcome-banner-actions">
+              <div class="segmented-control" role="group" aria-label="Choose how risk labels are shown">
+                <button class="seg-btn active" data-risk-mode="estimated">Estimated Risk</button>
+                <button class="seg-btn" data-risk-mode="strict">Original Data Only</button>
+              </div>
+              <button class="btn btn-ghost btn-sm" data-goto="overview"><span>About the data &amp; privacy</span><span data-icon="arrowRight" class="inline-icon"></span></button>
+            </div>
+          </div>
+          <div class="kpi-grid" id="dashboard-kpis"></div>
+          <div class="section-heading">
+            <h2>Key Safety Highlights</h2>
+            <span class="section-caption">What respondents most commonly noticed in submitted messages</span>
+          </div>
+          <div class="mini-kpi-grid" id="dashboard-mini-kpis"></div>
+          <div class="chart-grid chart-grid-2">
+            <article class="card chart-card">
+              <div class="card-header">
+                <div><h3>Risk Distribution</h3><p id="risk-chart-subtitle" class="card-desc">Safe, suspicious, and high-risk messages</p></div>
+                <span class="pill pill-blue" id="risk-chart-badge">Estimated</span>
+              </div>
+              <div class="chart-body" id="chart-risk-distribution"></div>
+              <p class="chart-note" id="note-risk-distribution">Risk levels are a helpful guide based on reported clues — they are not proof that a message is safe or fraudulent.</p>
+            </article>
+            <article class="card chart-card">
+              <div class="card-header">
+                <div><h3>Messages by Platform</h3><p class="card-desc">Number of messages received from each channel</p></div>
+                <span class="pill pill-white">Bar Chart</span>
+              </div>
+              <div class="chart-body" id="chart-platform-distribution"></div>
+              <p class="chart-note" id="note-platform-distribution">Platform breakdown updates automatically with new submissions.</p>
+            </article>
+          </div>
+          <div class="chart-grid chart-grid-2">
+            <article class="card chart-card">
+              <div class="card-header">
+                <div><h3>Message Category Distribution</h3><p class="card-desc">Categories across all <span class="total-n">22</span> submissions</p></div>
+                <span class="pill pill-white">Pie Chart</span>
+              </div>
+              <div class="chart-body" id="chart-category-distribution"></div>
+              <p class="chart-note" id="note-category-distribution">Shows which types of suspicious messages appear most often.</p>
+            </article>
+            <article class="card chart-card">
+              <div class="card-header">
+                <div><h3>Threat Indicators</h3><p class="card-desc">Most frequently detected warning signs</p></div>
+                <span class="pill pill-white">Horizontal Bar</span>
+              </div>
+              <div class="chart-body" id="chart-warning-signs"></div>
+              <p class="chart-note" id="note-warning-signs">Highlights the most common red flags reported by users.</p>
+            </article>
+          </div>
+          <div class="chart-grid chart-grid-2">
+            <article class="card chart-card">
+              <div class="card-header">
+                <div><h3>Messages Over Time</h3><p class="card-desc">Submission trends based on recorded dates</p></div>
+                <div class="mini-toggle" id="timeline-granularity" role="group" aria-label="Timeline view">
+                  <button class="mini-toggle-btn active" data-gran="hour">By Time</button>
+                  <button class="mini-toggle-btn" data-gran="day">By Day</button>
+                </div>
+              </div>
+              <div class="chart-body" id="chart-timeline"></div>
+              <p class="chart-note" id="note-timeline">Tracks how submissions arrive over time using DD MMM YYYY dates.</p>
+            </article>
+            <article class="card chart-card">
+              <div class="card-header">
+                <div><h3>Risk Level Comparison</h3><p id="risk-bar-subtitle" class="card-desc">Side-by-side comparison of Safe, Suspicious, and High-Risk</p></div>
+                <span class="pill pill-blue" id="risk-bar-badge">Bar Chart</span>
+              </div>
+              <div class="chart-body" id="chart-risk-comparison"></div>
+              <p class="chart-note" id="note-risk-comparison">Compares counts and percentages across the three risk levels.</p>
+            </article>
+          </div>
+          <div class="chart-grid chart-grid-2">
+            <article class="card chart-card">
+              <div class="card-header">
+                <div><h3>Who Sent the Message?</h3><p class="card-desc">Whether respondents recognized the sender</p></div>
+                <span class="pill pill-white">Donut</span>
+              </div>
+              <div class="chart-body" id="chart-sender"></div>
+              <p class="chart-note" id="note-sender">Shows how often suspicious messages arrive from unknown senders.</p>
+            </article>
+            <article class="card chart-card">
+              <div class="card-header">
+                <div><h3>What the Message Asked For</h3><p class="card-desc">Requested actions and interest in learning more</p></div>
+                <span class="pill pill-white">Breakdown</span>
+              </div>
+              <div class="chart-body" id="chart-actions-awareness"></div>
+              <p class="chart-note" id="note-actions-awareness">Shows what scammers ask recipients to do and awareness interest.</p>
+            </article>
+          </div>
+          <div class="disclaimer-strip">
+            <span data-icon="alertTriangle" class="inline-icon"></span>
+            <span><strong>Safety Reminder:</strong> These indicators are meant for learning and awareness — not proof of fraud. Individual records are kept private inside Threat Records. Always verify important messages through official channels.</span>
+          </div>
+        </section>
+        <section id="view-analyzer" class="view">
+          <div class="analyzer-layout">
+            <div class="card analyzer-input-card">
+              <div class="card-header">
+                <div><h3>Check a Suspicious Message</h3><p class="card-desc">Paste any SMS, WhatsApp, email, or social media text to spot common warning signs.</p></div>
+                <span class="pill pill-blue">Safe Local Check</span>
+              </div>
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="analyzer-platform">Platform Received On</label>
+                  <select id="analyzer-platform" class="form-control">
+                    <option value="WhatsApp">WhatsApp</option>
+                    <option value="SMS">SMS</option>
+                    <option value="Email">Email</option>
+                    <option value="Website">Website</option>
+                    <option value="Social Media">Social Media</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="analyzer-sender">Sender Known?</label>
+                  <select id="analyzer-sender" class="form-control">
+                    <option value="Unknown">Unknown</option>
+                    <option value="Known">Known</option>
+                    <option value="Not sure">Not sure</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="analyzer-text">Message Text <span class="required">*</span></label>
+                <textarea id="analyzer-text" class="form-control analyzer-textarea" rows="7" placeholder="Example: Congratulations! You won Rs. 50,000 cash reward from Jazz! Click http://bit.ly/claim-now immediately and enter your CNIC, bank account number, and OTP to verify your account before it is blocked within 24 hours."></textarea>
+                <div class="textarea-meta">
+                  <span id="analyzer-char-count">0 characters</span>
+                  <span class="privacy-reminder"><span data-icon="lock" class="inline-icon"></span> Analyzed locally in your browser — do NOT paste real passwords or OTPs</span>
+                </div>
+              </div>
+              <div id="analyzer-sensitive-warning" class="notice-banner notice-danger hidden">
+                <div class="notice-icon" data-icon="shieldAlert"></div>
+                <div class="notice-content"><strong>Sensitive Data Pattern Detected!</strong> Your text may contain a numeric OTP, CNIC, card, or password pattern. For your safety, please replace real values with placeholders like <code>[REDACTED]</code> before saving.</div>
+              </div>
+              <div class="analyzer-actions">
+                <button id="analyze-btn" class="btn btn-primary btn-lg"><span data-icon="scanSearch" class="inline-icon"></span><span>Analyze Message</span></button>
+                <button id="analyzer-clear-btn" class="btn btn-outline"><span data-icon="trash2" class="inline-icon"></span><span>Clear</span></button>
+              </div>
+              <div class="preset-section">
+                <span class="preset-label">Try Educational Sample Messages:</span>
+                <div class="preset-chips" id="analyzer-presets"></div>
+              </div>
+              <div class="how-it-works-box">
+                <h4><span data-icon="cpu" class="inline-icon"></span> How Our Rule-Based Classifier Works</h4>
+                <p>Aligned with the proposal's beginner-friendly Python/Colab prototype, this engine checks submitted text against <strong>9 weighted indicator rules</strong> (Sensitive Info, Suspicious Links, Look-Alike/Typo Domains, Urgency, Prize Claims, Impersonation, Unrealistic Offers, Payment Demands, and Click Prompts + Sender Context). Score thresholds: <strong>0–1 = Low Risk</strong>, <strong>2–4 = Suspicious</strong>, <strong>5+ = High-Risk</strong>.</p>
+                <p class="muted-note"><strong>Disclaimer:</strong> This result is an educational indication, <em>not proof</em> that a message is fraudulent or completely safe. Simple rules can produce false positives or miss sophisticated scams.</p>
+              </div>
+            </div>
+            <div class="card analyzer-result-card" id="analyzer-result-panel">
+              <div class="empty-state" id="analyzer-empty-state">
+                <div class="empty-icon" data-icon="shield"></div>
+                <h3>Ready to Analyze</h3>
+                <p>Paste a message or select one of the sample scenarios on the left, then click <strong>Analyze Message</strong> to inspect warning signs, risk score, and safety advice.</p>
+              </div>
+              <div id="analyzer-output" class="hidden"></div>
+            </div>
+          </div>
+          <article class="card">
+            <div class="card-header">
+              <div><h3>Recent Analyzer Checks</h3><p class="card-desc">Messages checked during this session (stored locally in your browser)</p></div>
+              <button id="clear-history-btn" class="btn btn-outline btn-sm">Clear History</button>
+            </div>
+            <div id="analyzer-history-list" class="history-list"></div>
+          </article>
+        </section>
+        <section id="view-chatbot" class="view">
+          <div class="chatbot-layout">
+            <div class="card chatbot-main">
+              <div class="chatbot-header">
+                <div class="chatbot-avatar" data-icon="bot"></div>
+                <div class="chatbot-header-info">
+                  <h3>Digital Safety Assistant</h3>
+                  <p><span class="status-dot"></span> Friendly guidance for staying safe online</p>
+                </div>
+                <button id="chatbot-clear-btn" class="btn btn-outline btn-sm"><span data-icon="rotateCcw" class="inline-icon"></span><span>New Chat</span></button>
+              </div>
+              <div class="chat-messages" id="chat-messages" role="log" aria-live="polite"></div>
+              <div class="chat-quick-prompts" id="chat-quick-prompts"></div>
+              <form id="chat-form" class="chat-input-bar">
+                <input type="text" id="chat-input" class="form-control" placeholder="Ask about phishing, scams, passwords, OTPs, links, privacy…" autocomplete="off" />
+                <button type="submit" class="btn btn-primary"><span data-icon="send" class="inline-icon"></span><span>Send</span></button>
+              </form>
+            </div>
+            <aside class="chatbot-sidebar">
+              <div class="card">
+                <h3>Topics I Can Explain</h3>
+                <p class="card-desc">Click any topic to ask immediately.</p>
+                <div class="topic-list" id="chatbot-topics"></div>
+              </div>
+              <div class="card">
+                <h3>About This Assistant</h3>
+                <p class="card-desc">Ask beginner-friendly questions about phishing, online scams, passwords, suspicious links, and protecting your privacy. Always verify urgent account alerts directly through official channels.</p>
+              </div>
+            </aside>
+          </div>
+        </section>
+        <section id="view-learning" class="view">
+          <div class="card learning-hero">
+            <div class="learning-hero-left">
+              <span class="pill pill-blue">CLO-1 • CLO-2 • CLO-3</span>
+              <h2>Digital Safety Learning Center</h2>
+              <p>Short, beginner-friendly cybersecurity lessons, practical safety tips, and an interactive awareness quiz inspired by the 86.4% of survey respondents who requested more awareness.</p>
+            </div>
+            <div class="learning-progress-box">
+              <div class="progress-stat"><span>Lessons Completed</span><strong id="lessons-progress-text">0 / 5</strong></div>
+              <div class="progress-bar"><div class="progress-bar-fill" id="lessons-progress-bar"></div></div>
+              <div class="progress-stat mt-sm"><span>Best Quiz Score</span><strong id="quiz-best-score">Not taken</strong></div>
+            </div>
+          </div>
+          <div class="subtabs" role="tablist">
+            <button class="subtab active" data-ltab="lessons" role="tab"><span data-icon="bookOpen" class="inline-icon"></span> Lessons (5)</button>
+            <button class="subtab" data-ltab="tips" role="tab"><span data-icon="checkSquare" class="inline-icon"></span> Safety Tips &amp; Checklist</button>
+            <button class="subtab" data-ltab="quiz" role="tab"><span data-icon="award" class="inline-icon"></span> Interactive Quiz (10 Qs)</button>
+          </div>
+          <div id="ltab-lessons" class="ltab-panel active"><div class="lessons-grid" id="lessons-grid"></div></div>
+          <div id="ltab-tips" class="ltab-panel"><div class="tips-layout" id="tips-container"></div></div>
+          <div id="ltab-quiz" class="ltab-panel"><div class="card quiz-card" id="quiz-container"></div></div>
+        </section>
+        <section id="view-data" class="view">
+          <div class="card">
+            <div class="card-header card-header-wrap">
+              <div><h3>Saved Threat Records</h3><p class="card-desc">Browse, search, and filter all <span class="total-n">22</span> survey entries plus any messages you add.</p></div>
+              <div class="toolbar-actions">
+                <button id="add-record-btn" class="btn btn-primary btn-sm"><span data-icon="plus" class="inline-icon"></span><span>Add Record</span></button>
+                <label class="btn btn-outline btn-sm file-btn" title="Import a CSV exported from Excel / Google Sheets"><span data-icon="upload" class="inline-icon"></span><span>Import CSV</span><input type="file" id="csv-import-input" accept=".csv" hidden /></label>
+                <button id="export-csv-btn" class="btn btn-outline btn-sm"><span data-icon="download" class="inline-icon"></span><span>Export CSV</span></button>
+                <button id="reset-data-btn" class="btn btn-ghost btn-sm" title="Restore exact original 22 Excel records"><span data-icon="rotateCcw" class="inline-icon"></span><span>Reset Excel</span></button>
+              </div>
+            </div>
+            <div class="admin-bar" id="admin-access-bar">
+              <div>
+                <strong id="admin-status-title"><span data-icon="lock" class="inline-icon"></span> Public Anonymized View</strong>
+                <span class="muted-note" id="admin-status-desc" style="margin-left:0.45rem;">Names and student IDs are hidden to protect participant privacy.</span>
+              </div>
+              <div class="admin-bar-controls" id="admin-controls">
+                <input type="password" id="admin-token-input" class="form-control" placeholder="Admin access key…" aria-label="Administrator access key" autocomplete="off" />
+                <button id="admin-unlock-btn" class="btn btn-outline btn-sm">Admin Unlock</button>
+                <button id="admin-lock-btn" class="btn btn-ghost btn-sm hidden">Lock View</button>
+              </div>
+            </div>
+            <div class="filters-bar">
+              <div class="search-box">
+                <span data-icon="search" class="search-icon"></span>
+                <input type="text" id="data-search" class="form-control" placeholder="Search name, ID, category, platform, warning sign, notes…" />
+              </div>
+              <select id="filter-category" class="form-control filter-select"><option value="ALL">All Categories</option></select>
+              <select id="filter-platform" class="form-control filter-select"><option value="ALL">All Platforms</option></select>
+              <select id="filter-risk" class="form-control filter-select">
+                <option value="ALL">All Risk Levels (Est.)</option>
+                <option value="High-Risk">High-Risk</option>
+                <option value="Suspicious">Suspicious</option>
+                <option value="Low Risk">Low Risk</option>
+              </select>
+              <select id="filter-sender" class="form-control filter-select">
+                <option value="ALL">All Senders</option>
+                <option value="Unknown">Unknown</option>
+                <option value="Known">Known</option>
+                <option value="Not sure">Not sure</option>
+              </select>
+              <button id="clear-filters-btn" class="btn btn-ghost btn-sm">Reset Filters</button>
+            </div>
+            <div class="table-meta-bar">
+              <span id="data-table-count">Showing 22 of 22 records</span>
+              <span class="muted-note">Tip: Click column headers to sort. Click a row to view full record &amp; report.</span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table sortable-table" id="threat-data-table">
+                <thead>
+                  <tr>
+                    <th data-sort="id">ID</th>
+                    <th data-sort="timestampMs">Timestamp</th>
+                    <th data-sort="respondent">Respondent</th>
+                    <th data-sort="category">Category</th>
+                    <th data-sort="platform">Platform</th>
+                    <th data-sort="hasUrl">URL?</th>
+                    <th data-sort="sender">Sender</th>
+                    <th data-sort="warningSign">Warning Sign</th>
+                    <th data-sort="riskLevel">Est. Risk</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="threat-data-tbody"></tbody>
+              </table>
+            </div>
+            <div id="data-empty-state" class="empty-state hidden">
+              <div class="empty-icon" data-icon="search"></div>
+              <h3>No matching records found</h3>
+              <p>Try adjusting your search keywords or clearing active filters.</p>
+            </div>
+          </div>
+        </section>
+        <section id="view-reports" class="view">
+          <div class="reports-layout">
+            <aside class="card reports-list-card no-print">
+              <div class="card-header"><div><h3>Available Reports</h3><p class="card-desc">Analyzer checks &amp; dataset records</p></div></div>
+              <div class="report-source-tabs">
+                <button class="seg-btn active" data-rsrc="all">All</button>
+                <button class="seg-btn" data-rsrc="analyzer">Analyzer</button>
+                <button class="seg-btn" data-rsrc="excel">Dataset</button>
+              </div>
+              <div class="report-list" id="reports-list"></div>
+            </aside>
+            <div class="report-preview-wrap">
+              <div class="report-toolbar no-print">
+                <span class="muted-note" id="report-selected-label">Select a report to preview, print, or download</span>
+                <div class="toolbar-actions">
+                  <button id="report-print-btn" class="btn btn-primary btn-sm"><span data-icon="printer" class="inline-icon"></span><span>Print / Save PDF</span></button>
+                  <button id="report-download-html-btn" class="btn btn-outline btn-sm"><span data-icon="download" class="inline-icon"></span><span>Download HTML</span></button>
+                  <button id="report-download-txt-btn" class="btn btn-outline btn-sm"><span data-icon="fileText" class="inline-icon"></span><span>Download TXT</span></button>
+                  <button id="report-download-json-btn" class="btn btn-ghost btn-sm"><span>JSON</span></button>
+                </div>
+              </div>
+              <article class="card printable-report" id="printable-report"></article>
+            </div>
+          </div>
+        </section>
+        <section id="view-overview" class="view">
+          <div class="card proposal-hero">
+            <span class="pill pill-blue">University Project Documentation</span>
+            <h2>DIGITAL GUARDIAN AI</h2>
+            <p class="proposal-tagline">An AI-Assisted Digital Safety, Scam Awareness &amp; Cybersecurity Project</p>
+            <p>A beginner-friendly educational prototype that helps users learn about online threats and check submitted messages for common warning signs. It combines simple AI concepts with everyday Office and Google applications.</p>
+          </div>
+          <div class="chart-grid chart-grid-2">
+            <article class="card">
+              <h3>Problem &amp; Main Objectives</h3>
+              <p class="card-desc mb-md">Many students and everyday internet users find it difficult to recognize phishing attempts, scam messages, and unsafe online requests.</p>
+              <ul class="styled-list" id="proposal-objectives"></ul>
+            </article>
+            <article class="card">
+              <h3>Course Learning Outcomes (CLOs)</h3>
+              <div class="clo-list" id="proposal-clos"></div>
+            </article>
+          </div>
+          <article class="card"><h3>Prototype Workflow (5 Steps)</h3><div class="workflow-steps" id="proposal-workflow"></div></article>
+          <article class="card">
+            <div class="card-header">
+              <div><h3>Data Quality &amp; Cleaning Notes</h3><p class="card-desc">How raw spreadsheet data was verified, cleaned, and anonymized for safe display</p></div>
+              <span class="pill pill-warning">Verified &amp; Anonymized</span>
+            </div>
+            <div id="audit-findings" class="audit-grid"></div>
+            <div class="table-wrap mt-md">
+              <table class="data-table">
+                <thead><tr><th>Excel Col</th><th>Original Header</th><th>Mapped Dashboard Field</th><th>Data Quality Note</th></tr></thead>
+                <tbody id="column-mapping-tbody"></tbody>
+              </table>
+            </div>
+          </article>
+          <div class="chart-grid chart-grid-2">
+            <article class="card">
+              <h3>Six Project Modules (PDF Requirements)</h3>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead><tr><th>Module</th><th>Purpose</th><th>Suggested Tool</th></tr></thead>
+                  <tbody id="proposal-modules-tbody"></tbody>
+                </table>
+              </div>
+            </article>
+            <article class="card">
+              <h3>Limitations &amp; Responsible Use</h3>
+              <div class="notice-banner notice-warning mb-md">
+                <div class="notice-icon" data-icon="alertTriangle"></div>
+                <div class="notice-content"><strong>Educational Prototype Notice:</strong> Simple rules may make mistakes. A result is only an <strong>indication</strong>, not proof that a message is safe or fraudulent.</div>
+              </div>
+              <ul class="styled-list" id="proposal-limitations"></ul>
+              <div class="team-goal-box"><strong>Team Goal:</strong> Build a simple, understandable prototype first. Focus on learning, clear demonstrations, and responsible use rather than advanced features.</div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <div id="record-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="record-modal-title">
+    <div class="modal-card modal-lg">
+      <div class="modal-header"><h3 id="record-modal-title">Record Details</h3><button class="icon-btn" data-close-modal="record-modal" aria-label="Close"></button></div>
+      <div class="modal-body" id="record-modal-body"></div>
+      <div class="modal-footer" id="record-modal-footer"></div>
+    </div>
+  </div>
+  <div id="add-record-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="add-record-title">
+    <div class="modal-card modal-lg">
+      <div class="modal-header"><h3 id="add-record-title">Add New Threat Data Record</h3><button class="icon-btn" data-close-modal="add-record-modal" aria-label="Close"></button></div>
+      <form id="add-record-form">
+        <div class="modal-body">
+          <div class="notice-banner notice-info mb-md">
+            <div class="notice-icon" data-icon="info"></div>
+            <div class="notice-content">New records are tagged as <strong>Added Locally</strong> so your original 22 Excel records always remain preserved and distinguishable. Do not enter real passwords or OTPs.</div>
+          </div>
+          <div class="form-row-2">
+            <div class="form-group"><label for="new-respondent">Respondent Name</label><input type="text" id="new-respondent" class="form-control" placeholder="e.g., Sample Student" required /></div>
+            <div class="form-group"><label for="new-regno">Registration No.</label><input type="text" id="new-regno" class="form-control" placeholder="e.g., STU-999" required /></div>
+          </div>
+          <div class="form-row-2">
+            <div class="form-group"><label for="new-category">Message Category</label><select id="new-category" class="form-control"><option value="Account Verification">Account Verification</option><option value="Financial Scam">Financial Scam</option><option value="Fake Job / Scholarship Offer">Fake Job / Scholarship Offer</option><option value="Other / Unknown">Other / Unknown</option></select></div>
+            <div class="form-group"><label for="new-platform">Platform</label><select id="new-platform" class="form-control"><option value="WhatsApp">WhatsApp</option><option value="SMS">SMS</option><option value="Website">Website</option><option value="Social Media">Social Media</option><option value="Email">Email</option><option value="Did not receive any such message">Did not receive any such message</option></select></div>
+          </div>
+          <div class="form-row-3">
+            <div class="form-group"><label for="new-url">Contains URL?</label><select id="new-url" class="form-control"><option value="Yes">Yes</option><option value="Maybe">Maybe</option><option value="No">No</option><option value="Not sure">Not sure</option></select></div>
+            <div class="form-group"><label for="new-sender">Sender Known?</label><select id="new-sender" class="form-control"><option value="Unknown">Unknown</option><option value="Known">Known</option><option value="Not sure">Not sure</option></select></div>
+            <div class="form-group"><label for="new-awareness">Needs Awareness?</label><select id="new-awareness" class="form-control"><option value="Yes">Yes</option><option value="No">No</option></select></div>
+          </div>
+          <div class="form-row-2">
+            <div class="form-group"><label for="new-warning">Warning Sign</label><select id="new-warning" class="form-control"><option value="Collecting personal information">Collecting personal information</option><option value="Unusual prizes or rewards">Unusual prizes or rewards</option><option value="Suspicious links">Suspicious links</option><option value="Urgent account verification">Urgent account verification</option><option value="Too-good-to-be-true offers">Too-good-to-be-true offers</option><option value="Urgent or threatening language">Urgent or threatening language</option><option value="Fake identity or impersonation">Fake identity or impersonation</option></select></div>
+            <div class="form-group"><label for="new-action">Requested Action</label><select id="new-action" class="form-control"><option value="Click a link">Click a link</option><option value="Share personal information">Share personal information</option><option value="Claim a reward">Claim a reward</option><option value="Make a payment">Make a payment</option></select></div>
+          </div>
+          <div class="form-group"><label for="new-reason">Why might this message be suspicious?</label><textarea id="new-reason" class="form-control" rows="3" placeholder="Describe the suspicious elements (do not paste sensitive data)…"></textarea></div>
+        </div>
+        <div class="modal-footer"><button type="button" class="btn btn-outline" data-close-modal="add-record-modal">Cancel</button><button type="submit" class="btn btn-primary">Save Record</button></div>
+      </form>
+    </div>
+  </div>
+  <div id="lesson-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="lesson-modal-title">
+    <div class="modal-card modal-lg">
+      <div class="modal-header"><h3 id="lesson-modal-title">Lesson</h3><button class="icon-btn" data-close-modal="lesson-modal" aria-label="Close"></button></div>
+      <div class="modal-body" id="lesson-modal-body"></div>
+      <div class="modal-footer" id="lesson-modal-footer"></div>
+    </div>
+  </div>
+  <div id="chart-tooltip" class="chart-tooltip" role="tooltip" aria-hidden="true"></div>
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+  <script src="icons.js"></script>
+  <script src="data.js"></script>
+  <script src="analyzer.js"></script>
+  <script src="charts.js"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

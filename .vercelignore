@@ -1,0 +1,13 @@
+# Exclude backend script template and documentation/source files from public hosting
+google-apps-script/
+*.xlsx
+*.xls
+*.xlsm
+*.csv
+*.pdf
+*.docx
+*.doc
+.env
+.env.*
+README.md
+_headers

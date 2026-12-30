@@ -1,0 +1,17 @@
+# Never commit secrets, env files, or private source spreadsheets/documents
+.env
+.env.*
+*.xlsx
+*.xls
+*.xlsm
+*.csv
+*.pdf
+*.docx
+*.doc
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
